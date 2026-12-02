@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.remove("js")},3000)}</script>
-<link rel="stylesheet" href="css/style.css?v=20261202c">
+<link rel="stylesheet" href="css/style.css?v=20261202d">
 </head>
 <body>
 <header class="site-header">
@@ -29,31 +29,39 @@
 </header>
 <section class="page-title"><div class="wrap">
   <h1>Programme</h1>
-  <p>Monday 21 December 2026, Somdet Phra Nyanasamvara Auditorium, 19F, Borommanad Srinakarin Building, Faculty of Dentistry, Chulalongkorn University. Five clinical cases are presented in the afternoon, one each from Prince of Songkla, Chulalongkorn, Mahidol, Srinakharinwirot and Khon Kaen Universities, in that order.</p>
+  <p>The whole day at a glance: two special lectures in the morning, five clinical cases in the afternoon, and a Certificate of Participation for every registrant.</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
-  <div class="table-wrap">
-  <table class="stack">
-    <thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead>
-    <tbody>
-      <tr><td class="time">08:30 – 09:00</td><td><strong>Registration</strong></td><td>Foyer, Somdet Phra Nyanasamvara Auditorium, 19F</td></tr>
-      <tr><td class="time">09:00 – 09:10</td><td><strong>Opening ceremony / welcome remarks</strong></td><td></td></tr>
-      <tr class="block"><td class="time">09:10 – 09:50</td><td><strong>Special lecture · Prof. Keiji Moriyama</strong></td><td>&ldquo;Key Considerations in Treating Mandibular Prognathism with Facial Asymmetry&rdquo;</td></tr>
-      <tr><td class="time">09:50 – 10:05</td><td>Q&amp;A</td><td></td></tr>
-      <tr><td class="time">10:05 – 10:30</td><td><em>Coffee break</em></td><td></td></tr>
-      <tr class="block"><td class="time">10:30 – 11:10</td><td><strong>Special lecture · Prof. Takashi Ono</strong></td><td>&ldquo;A Journey Through Sleep-Disordered Breathing: Encompassing Orthodontics, Pediatric Dentistry, and Obstetrics and Gynecology&rdquo;</td></tr>
-      <tr><td class="time">11:10 – 11:25</td><td>Q&amp;A</td><td></td></tr>
-      <tr><td class="time">11:25 – 12:00</td><td><strong>Group photo &amp; morning session closing</strong></td><td></td></tr>
-      <tr><td class="time">12:00 – 13:00</td><td><em>Lunch break</em></td><td>Provided for all registered participants</td></tr>
-      <tr class="block"><td class="time">13:00 – 13:30</td><td><strong>Case presentation · Prince of Songkla University</strong></td><td>15-minute presentation followed by 15 minutes of discussion</td></tr>
-      <tr><td class="time">13:30 – 14:00</td><td><strong>Case presentation · Chulalongkorn University</strong></td><td></td></tr>
-      <tr><td class="time">14:00 – 14:30</td><td><strong>Case presentation · Mahidol University</strong></td><td></td></tr>
-      <tr><td class="time">14:30 – 14:45</td><td><em>Afternoon break</em></td><td></td></tr>
-      <tr><td class="time">14:45 – 15:15</td><td><strong>Case presentation · Srinakharinwirot University</strong></td><td></td></tr>
-      <tr><td class="time">15:15 – 15:45</td><td><strong>Case presentation · Khon Kaen University</strong></td><td></td></tr>
-      <tr><td class="time">15:45 – 16:00</td><td><strong>Closing ceremony</strong></td><td>Certificates of Participation are emailed after the symposium</td></tr>
-    </tbody>
-  </table>
+  <div class="prog">
+    <div class="prog-head">
+      <div><span class="prog-kicker">Event schedule</span><h2>Monday 21 December 2026</h2></div>
+      <div class="prog-venue"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Somdet Phra Nyanasamvara Auditorium, 19th Floor, Borommanad Srinakarin Building, Faculty of Dentistry, Chulalongkorn University</span></div>
+    </div>
+
+    <h3 class="prog-part"><span>Morning</span>Special lectures</h3>
+    <ol class="tl">
+      <li><time>08:30 – 09:00</time><div class="tl-c"><strong>Registration</strong><span>Foyer, 19th floor · coffee served</span></div></li>
+      <li><time>09:00 – 09:10</time><div class="tl-c"><strong>Opening ceremony &amp; welcome remarks</strong></div></li>
+      <li class="lecture"><time>09:10 – 09:50</time>
+        <div class="tl-c lecture-card"><img src="assets/speakers/moriyama.jpg?v=2" alt="" onerror="this.remove()"><div><small>Special lecture</small><strong>Prof. Keiji Moriyama</strong><em>&ldquo;Key Considerations in Treating Mandibular Prognathism with Facial Asymmetry&rdquo;</em><span>Institute of Science Tokyo · Q&amp;A 09:50 – 10:05</span></div></div></li>
+      <li class="break"><time>10:05 – 10:30</time><div class="tl-c"><strong>Coffee break</strong></div></li>
+      <li class="lecture"><time>10:30 – 11:10</time>
+        <div class="tl-c lecture-card"><img src="assets/speakers/ono.jpg?v=3" alt="" onerror="this.remove()"><div><small>Special lecture</small><strong>Prof. Takashi Ono</strong><em>&ldquo;A Journey Through Sleep-Disordered Breathing: Encompassing Orthodontics, Pediatric Dentistry, and Obstetrics and Gynecology&rdquo;</em><span>Institute of Science Tokyo · Q&amp;A 11:10 – 11:25</span></div></div></li>
+      <li><time>11:25 – 12:00</time><div class="tl-c"><strong>Group photo &amp; morning session closing</strong></div></li>
+      <li class="break"><time>12:00 – 13:00</time><div class="tl-c"><strong>Lunch break</strong><span>Provided for all registered participants</span></div></li>
+    </ol>
+
+    <h3 class="prog-part"><span>Afternoon</span>Case presentations</h3>
+    <p class="prog-note">One clinical case from each programme: a 15-minute presentation followed by 15 minutes of discussion led by senior orthodontists.</p>
+    <ol class="tl">
+      <li class="case"><time>13:00 – 13:30</time><div class="tl-c"><span class="num">1</span><div><strong>Prince of Songkla University</strong><span>Case presentation</span></div></div></li>
+      <li class="case"><time>13:30 – 14:00</time><div class="tl-c"><span class="num">2</span><div><strong>Chulalongkorn University</strong><span>Case presentation</span></div></div></li>
+      <li class="case"><time>14:00 – 14:30</time><div class="tl-c"><span class="num">3</span><div><strong>Mahidol University</strong><span>Case presentation</span></div></div></li>
+      <li class="break"><time>14:30 – 14:45</time><div class="tl-c"><strong>Afternoon break</strong></div></li>
+      <li class="case"><time>14:45 – 15:15</time><div class="tl-c"><span class="num">4</span><div><strong>Srinakharinwirot University</strong><span>Case presentation</span></div></div></li>
+      <li class="case"><time>15:15 – 15:45</time><div class="tl-c"><span class="num">5</span><div><strong>Khon Kaen University</strong><span>Case presentation</span></div></div></li>
+      <li class="end"><time>15:45 – 16:00</time><div class="tl-c"><strong>Closing ceremony</strong><span>Certificates of Participation are emailed after the symposium.</span></div></li>
+    </ol>
   </div>
 </div></section>
 
@@ -70,8 +78,8 @@
     </div>
   </div>
 </footer>
-<script src="js/config.js?v=20261202c"></script>
-<script src="js/main.js?v=20261202c"></script>
+<script src="js/config.js?v=20261202d"></script>
+<script src="js/main.js?v=20261202d"></script>
 
 </body>
 </html>
