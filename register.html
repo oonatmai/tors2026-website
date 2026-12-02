@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.remove("js")},3000)}</script>
-<link rel="stylesheet" href="css/style.css?v=20261125b">
+<link rel="stylesheet" href="css/style.css?v=20261202a">
 </head>
 <body>
 <header class="site-header">
@@ -29,15 +29,55 @@
 </header>
 <section class="page-title"><div class="wrap">
   <h1>Registration</h1>
-  <p>Registration is free. Fields marked <span style="color:#b3261e">*</span> are required. The name and university you enter here are printed on your certificate exactly as written.</p>
+  <p id="pageIntro">Registration is free. Fields marked <span style="color:#b3261e">*</span> are required. The name and university you enter here are printed on your certificate exactly as written.</p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
   <div class="notice info eligibility"><strong>Who can register.</strong> This symposium is an internal event for orthodontic residents and the orthodontic training programmes in Thailand. Because of the very high number of registrations, places are reserved for <strong>current students and alumni of the orthodontic training programmes</strong> (Chulalongkorn, Mahidol, Chiang Mai, Khon Kaen, Prince of Songkla, Srinakharinwirot, Naresuan, Walailak and Thammasat). Members of the orthodontic committee and subcommittees are also welcome. Registrations outside these groups may not be confirmed.<br><span class="th">งานนี้เป็นงานภายในของ Resident และหลักสูตรทันตกรรมจัดฟันในระบบ เนื่องจากมีผู้สมัครเข้ามาเป็นจำนวนมาก จึงขอสงวนสิทธิ์เฉพาะนักเรียนปัจจุบันของหลักสูตรในระบบ และศิษย์เก่า (จุฬาลงกรณ์ มหิดล เชียงใหม่ ขอนแก่น สงขลานครินทร์ ศรีนครินทรวิโรฒ นเรศวร วลัยลักษณ์ และธรรมศาสตร์) กรรมการและอนุกรรมการสามารถลงทะเบียนได้เช่นกัน</span></div>
 
-  <div id="closedBox" class="closed card" hidden>
-    <h2>Registration is closed</h2>
-    <p>Thank you for your interest.<span data-contact> For late enquiries please email <a data-mailto href="#"></a>.</span></p>
+  <div id="closedBox" class="closed-wrap" hidden>
+    <div class="closed-hero">
+      <div class="closed-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15.5l2 2 4-4"/></svg></div>
+      <h2>Registration has closed</h2>
+      <p class="lead">Registration for the symposium closed on <strong data-config="REGISTRATION_DEADLINE"></strong>. Thank you to everyone who signed up. We look forward to welcoming you on <strong>Monday 21 December 2026</strong>.</p>
+      <p class="closed-count" id="closedCount" hidden></p>
+    </div>
+
+    <div class="closed-grid">
+      <div class="card">
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+        <h3>Already registered?</h3>
+        <p>Check the name that will be printed on your certificate, your position and your dietary requirements on your <strong>My registration</strong> page. Changes are possible until <strong data-config="CASE_TITLE_DEADLINE"></strong>.</p>
+        <p class="hint">The link is in your confirmation email. On a phone or computer you used before, the button opens it directly.</p>
+        <a class="btn navy" href="my.html">Open My registration</a>
+      </div>
+      <div class="card">
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 12l3-3 2 2 4-4"/></svg></div>
+        <h3>Presenting a case?</h3>
+        <p>Confirm your case title and upload your slides on the same page before <strong data-config="CASE_TITLE_DEADLINE"></strong>. Each case has a 15-minute presentation followed by 15 minutes of discussion.</p>
+        <a class="btn outline" href="call.html">Presentation guidelines</a>
+      </div>
+      <div class="card">
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg></div>
+        <h3>Missed the deadline?</h3>
+        <p>Places are limited and allocated through the orthodontic training programmes. Please ask your programme coordinator to contact the organising committee; late requests are considered case by case.</p>
+        <p class="hint" data-contact>Or email <a data-mailto href="#"></a>.</p>
+      </div>
+    </div>
+
+    <div class="card closed-event">
+      <h3>On the day</h3>
+      <dl class="details">
+        <dt>Date</dt><dd>Monday 21 December 2026</dd>
+        <dt>Time</dt><dd>08:00 registration and coffee · 08:30 – 16:30 programme</dd>
+        <dt>Venue</dt><dd>Somdet Phra Nyanasamvara Auditorium, 19F, Borommanad Srinakarin Building, Faculty of Dentistry, Chulalongkorn University</dd>
+      </dl>
+      <div class="stack-btns row-btns">
+        <a class="btn navy" href="programme.html">Programme</a>
+        <a class="btn outline" href="venue.html">Venue &amp; directions</a>
+        <a class="btn outline" href="speakers.html">Special lectures</a>
+      </div>
+    </div>
   </div>
 
   <div id="successBox" class="success" hidden>
@@ -208,8 +248,8 @@
     </div>
   </div>
 </footer>
-<script src="js/config.js?v=20261125b"></script>
-<script src="js/main.js?v=20261125b"></script>
-<script src="js/register.js?v=20261125b"></script>
+<script src="js/config.js?v=20261202a"></script>
+<script src="js/main.js?v=20261202a"></script>
+<script src="js/register.js?v=20261202a"></script>
 </body>
 </html>

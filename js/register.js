@@ -7,9 +7,23 @@
 
   // ---- registration closed? ----
   var closedByDate = SITE_CONFIG.REGISTRATION_CLOSES_ISO && Date.now() > new Date(SITE_CONFIG.REGISTRATION_CLOSES_ISO).getTime();
-  if (!SITE_CONFIG.REGISTRATION_OPEN || closedByDate) {
+  var previewClosed = /[?&]preview=closed\b/.test(location.search);      // ?preview=closed shows the closed page for checking
+  if (!SITE_CONFIG.REGISTRATION_OPEN || closedByDate || previewClosed) {
     $("formWrap").hidden = true;
     $("closedBox").hidden = false;
+    var elig = document.querySelector(".notice.eligibility"); if (elig) elig.hidden = true;
+    var intro = $("pageIntro"); if (intro) intro.textContent = "Thank you for your interest in the 6th Thai Orthodontic Resident Symposium 2026.";
+    // headline figure: total registrations and number of universities with at least one registrant
+    function showCount(d) {
+      if (!d || !d.registrations) return;
+      var box = $("closedCount");
+      box.innerHTML = "<b>" + d.registrations + "</b> participants registered" + (d.total ? " \u00b7 <b>" + d.total + "</b> case presentation" + (d.total === 1 ? "" : "s") : "");
+      box.hidden = false;
+    }
+    try { var c = JSON.parse(localStorage.getItem("tors2026-status") || "null"); if (c && c.data) showCount(c.data); } catch (e) {}
+    if (SITE_CONFIG.SCRIPT_URL) {
+      fetch(SITE_CONFIG.SCRIPT_URL + "?action=status&t=" + Date.now()).then(function (r) { return r.json(); }).then(showCount).catch(function () {});
+    }
     return;
   }
 
