@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test QR codes · TORS 2026 check-in demo</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1f2b4d; --pink:#d8286f; --ink:#1e2233; --muted:#5b6478; --line:#e3e6ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f3f4f8; color:var(--ink); font-family:Manrope, system-ui, sans-serif; padding:20px 16px 40px; }
+  h1 { font-family:"Plus Jakarta Sans"; font-size:22px; margin:0 0 6px; color:var(--navy); }
+  p { color:var(--muted); max-width:720px; line-height:1.5; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:16px; max-width:1100px; }
+  .badge { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 16px 14px; text-align:center; border-top:6px solid var(--pink); break-inside:avoid; }
+  .badge .qr { display:inline-block; padding:8px; background:#fff; }
+  .badge .qr img, .badge .qr canvas { display:block; width:200px; height:200px; }
+  .badge b { display:block; font-family:"Plus Jakarta Sans"; font-size:18px; margin-top:8px; color:var(--navy); line-height:1.2; }
+  .badge span { display:block; color:var(--muted); font-size:13px; margin-top:4px; }
+  .badge code { display:block; font-size:11px; color:#9aa2b5; margin-top:8px; word-break:break-all; }
+  .badge.bad { border-top-color:#9aa2b5; }
+  @media print { body { background:#fff; padding:0; } p, h1 { display:none; } .grid { gap:8mm; } .badge { border-radius:0; } }
+</style>
+</head>
+<body>
+<h1>Test QR codes for the check-in demo</h1>
+<p>Open <a href="checkin.html">checkin.html</a> on a phone (demo PIN 2026), then point it at these codes. The first eight are on the demo roster; the last two are deliberately wrong so you can see the red state. The same layout works as a printed badge. Press Cmd+P to see the print version.</p>
+<div class="grid" id="grid"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  var people = [
+    ['REG-0001', 'k1', 'Dr. Somchai Demo', 'Chulalongkorn University'],
+    ['REG-0002', 'k2', 'Ms. Nattaya Example', 'Mahidol University'],
+    ['REG-0003', 'k3', 'Mr. Kittipong Sample', 'Prince of Songkla University'],
+    ['REG-0004', 'k4', 'Asst. Prof. Pimchanok Test', 'Khon Kaen University'],
+    ['REG-0005', 'k5', 'Dr. Thanakorn Placeholder', 'Srinakharinwirot University'],
+    ['REG-0006', 'k6', 'Ms. Warunee Mock', 'Thammasat University'],
+    ['REG-0007', 'k7', 'Dr. Arthit Dummy', 'Chiang Mai University'],
+    ['REG-0008', 'k8', 'Prof. Supaporn Fixture', 'Chulalongkorn University'],
+    ['REG-0099', 'zz', 'Not on the roster', 'Wrong key / unknown ID', true],
+    ['', '', 'Random QR', 'Not a TORS code at all', true, 'https://example.com/hello']
+  ];
+  var grid = document.getElementById('grid');
+  people.forEach(function (p, i) {
+    var payload = p[5] || ('TORS26|' + p[0] + '|' + p[1]);
+    var d = document.createElement('div'); d.className = 'badge' + (p[4] ? ' bad' : '');
+    d.innerHTML = '<div class="qr" id="q' + i + '"></div><b>' + p[2] + '</b><span>' + p[3] + (p[0] ? ' · ' + p[0] : '') + '</span><code>' + payload + '</code>';
+    grid.appendChild(d);
+    new QRCode(document.getElementById('q' + i), { text: payload, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.M });
+  });
+})();
+</script>
+</body>
+</html>

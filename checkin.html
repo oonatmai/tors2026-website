@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Check-in desk · TORS 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="theme-color" content="#1f2b4d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1f2b4d; --navy-dark:#141d36; --pink:#d8286f; --ink:#1e2233; --muted:#5b6478; --line:#e3e6ee; --bg:#f3f4f8;
+          --ok:#15803d; --ok-bg:#dcfce7; --warn:#b45309; --warn-bg:#fef3c7; --bad:#b91c1c; --bad-bg:#fee2e2; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font-family:Manrope, system-ui, sans-serif; -webkit-text-size-adjust:100%; }
+  h1,h2,h3 { font-family:"Plus Jakarta Sans", Manrope, sans-serif; margin:0; }
+  button { font:inherit; cursor:pointer; }
+  .top { background:var(--navy); color:#fff; padding:max(10px, env(safe-area-inset-top)) 16px 12px; display:flex; align-items:center; gap:12px; }
+  .top h1 { font-size:17px; font-weight:700; flex:1; line-height:1.2; }
+  .top small { display:block; font-weight:500; opacity:.75; font-size:12px; }
+  .count { background:rgba(255,255,255,.14); border-radius:999px; padding:6px 12px; font-weight:700; font-size:15px; white-space:nowrap; }
+  .count b { color:#ffb3d1; }
+  .wrap { padding:14px 16px calc(24px + env(safe-area-inset-bottom)); max-width:560px; margin:0 auto; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }
+  label { display:block; font-size:13px; font-weight:600; color:var(--muted); margin-bottom:6px; }
+  input { width:100%; font:inherit; font-size:17px; padding:12px; border:1px solid #cfd4e0; border-radius:10px; background:#fff; }
+  input:focus { outline:2px solid var(--pink); border-color:transparent; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--navy); color:#fff; border:0; border-radius:10px; padding:13px 18px; font-weight:700; font-size:16px; width:100%; }
+  .btn.ghost { background:#fff; color:var(--navy); border:1px solid #cfd4e0; }
+  .btn.sm { width:auto; padding:8px 12px; font-size:14px; border-radius:8px; }
+  .demo { background:#fff6fa; border:1px dashed #f0a6c4; color:#8a1a4e; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.45; margin-bottom:12px; }
+  /* scanner */
+  #reader { border-radius:14px; overflow:hidden; background:#000; aspect-ratio:1/1; max-height:52vh; position:relative; }
+  #reader video { object-fit:cover; }
+  #reader img { display:none; }
+  .flash { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .25s; }
+  .flash.ok { background:rgba(21,128,61,.55); opacity:1; } .flash.warn { background:rgba(180,83,9,.55); opacity:1; } .flash.bad { background:rgba(185,28,28,.55); opacity:1; }
+  .result { border-radius:14px; padding:14px 16px; margin:12px 0; min-height:84px; display:flex; align-items:center; gap:14px; border:1px solid var(--line); background:#fff; transition:background .2s; }
+  .result .ic { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-size:24px; font-weight:800; flex:none; background:var(--line); color:var(--muted); }
+  .result .t { flex:1; min-width:0; }
+  .result .name { font-family:"Plus Jakarta Sans"; font-weight:800; font-size:19px; line-height:1.2; }
+  .result .sub { color:var(--muted); font-size:14px; margin-top:3px; }
+  .result.ok { background:var(--ok-bg); border-color:#86efac; } .result.ok .ic { background:var(--ok); color:#fff; }
+  .result.warn { background:var(--warn-bg); border-color:#fcd34d; } .result.warn .ic { background:var(--warn); color:#fff; }
+  .result.bad { background:var(--bad-bg); border-color:#fca5a5; } .result.bad .ic { background:var(--bad); color:#fff; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .list { list-style:none; margin:0; padding:0; }
+  .list li { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
+  .list li:first-child { border-top:0; }
+  .list .n { flex:1; min-width:0; } .list .n b { display:block; font-size:15px; } .list .n span { color:var(--muted); font-size:13px; }
+  .list .time { color:var(--muted); font-size:13px; white-space:nowrap; }
+  .tag { font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--line); color:var(--muted); }
+  .tag.ok { background:var(--ok-bg); color:var(--ok); }
+  .sync { font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--ok); } .dot.pending { background:var(--warn); }
+  .muted { color:var(--muted); font-size:13px; }
+  details summary { cursor:pointer; font-weight:700; font-size:14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Check-in desk <small id="laneLabel">TORS 2026 · 21 December</small></h1>
+  <div class="count"><b id="done">0</b> / <span id="total">0</span></div>
+</div>
+
+<div class="wrap">
+  <div class="demo"><b>Demo mode.</b> This page runs on a sample roster of 8 made-up names and saves check-ins only on this phone. Open <a href="checkin-test.html" target="_blank">checkin-test.html</a> on another screen to get QR codes to scan. Nothing is written to the registration sheet.</div>
+
+  <!-- step 1: PIN -->
+  <div class="card" id="pinCard">
+    <h2 style="font-size:18px;margin-bottom:10px">Staff sign-in</h2>
+    <label for="lane">Your name or lane (shown in the log)</label>
+    <input id="lane" placeholder="e.g. Desk A – Warat" autocomplete="off">
+    <label for="pin" style="margin-top:12px">Desk PIN</label>
+    <input id="pin" inputmode="numeric" pattern="[0-9]*" placeholder="Demo PIN: 2026" autocomplete="off">
+    <p class="muted" id="pinMsg"></p>
+    <button class="btn" id="startBtn">Start scanning</button>
+  </div>
+
+  <!-- step 2: scanner -->
+  <div id="scanArea" hidden>
+    <div id="reader"><div class="flash" id="flash"></div></div>
+
+    <div class="result" id="result"><div class="ic">·</div><div class="t"><div class="name">Ready</div><div class="sub">Point the camera at a badge or phone QR code</div></div></div>
+
+    <div class="card">
+      <label for="search">Can't scan? Search by name or REG number</label>
+      <div class="row"><input id="search" placeholder="e.g. Pakpen or 0143" autocomplete="off"></div>
+      <ul class="list" id="matches"></ul>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:6px">
+        <h3 style="font-size:15px">Recent check-ins</h3>
+        <span class="sync"><span class="dot" id="syncDot"></span><span id="syncText">all synced</span></span>
+      </div>
+      <ul class="list" id="recent"><li class="muted">None yet.</li></ul>
+    </div>
+
+    <details class="card"><summary>Roster &amp; tools</summary>
+      <ul class="list" id="roster" style="margin-top:8px"></ul>
+      <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="resetBtn">Reset demo check-ins</button><button class="btn ghost sm" id="camBtn">Switch camera</button></div>
+    </details>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script>
+(function () {
+  // ---------------------------------------------------------------- demo roster (the real page loads this from the sheet after the PIN)
+  var ROSTER = [
+    { id: 'REG-0001', key: 'k1', name: 'Dr. Somchai Demo', university: 'Chulalongkorn University', position: 'Resident – Year 2' },
+    { id: 'REG-0002', key: 'k2', name: 'Ms. Nattaya Example', university: 'Mahidol University', position: 'Master’s student' },
+    { id: 'REG-0003', key: 'k3', name: 'Mr. Kittipong Sample', university: 'Prince of Songkla University', position: 'Resident – Year 1' },
+    { id: 'REG-0004', key: 'k4', name: 'Asst. Prof. Pimchanok Test', university: 'Khon Kaen University', position: 'Faculty member' },
+    { id: 'REG-0005', key: 'k5', name: 'Dr. Thanakorn Placeholder', university: 'Srinakharinwirot University', position: 'Resident – Year 3' },
+    { id: 'REG-0006', key: 'k6', name: 'Ms. Warunee Mock', university: 'Thammasat University', position: 'Master’s student' },
+    { id: 'REG-0007', key: 'k7', name: 'Dr. Arthit Dummy', university: 'Chiang Mai University', position: 'Committee member' },
+    { id: 'REG-0008', key: 'k8', name: 'Prof. Supaporn Fixture', university: 'Chulalongkorn University', position: 'Faculty member' }
+  ];
+  var DEMO_PIN = '2026', STORE = 'tors2026-checkin-demo', COOLDOWN_MS = 2500;
+  var byId = {}; ROSTER.forEach(function (p) { byId[p.id] = p; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = load();            // { checkins: {id: {at, by, synced}} }
+  var lane = '', lastCode = '', lastAt = 0, scanner = null, cams = [], camIx = 0;
+
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || { checkins: {} }; } catch (e) { return { checkins: {} }; } }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+  function fmt(ts) { var d = new Date(ts); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+  // ---------------------------------------------------------------- feedback: flash, beep, vibrate
+  var audio;
+  function beep(kind) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var o = audio.createOscillator(), g = audio.createGain();
+      o.type = 'sine'; o.frequency.value = kind === 'ok' ? 1046 : kind === 'warn' ? 660 : 220;
+      g.gain.value = 0.15; o.connect(g); g.connect(audio.destination);
+      o.start(); o.stop(audio.currentTime + (kind === 'ok' ? 0.12 : 0.3));
+    } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate(kind === 'ok' ? 60 : [80, 60, 80]);
+  }
+  function show(kind, name, sub, icon) {
+    var r = $('result'); r.className = 'result ' + kind;
+    r.querySelector('.ic').textContent = icon; r.querySelector('.name').textContent = name; r.querySelector('.sub').textContent = sub;
+    var f = $('flash'); f.className = 'flash ' + kind; setTimeout(function () { f.className = 'flash'; }, 350);
+    beep(kind);
+  }
+
+  // ---------------------------------------------------------------- check-in logic
+  function parse(text) {   // QR payload: TORS26|REG-0001|key
+    var m = /^TORS26\|(REG-\d{4})\|(\S+)$/.exec(String(text).trim());
+    return m ? { id: m[1], key: m[2] } : null;
+  }
+  function checkIn(id, source) {
+    var p = byId[id]; if (!p) return;
+    var c = state.checkins[id];
+    if (c) { show('warn', p.name, 'Already checked in at ' + fmt(c.at) + (c.by ? ' by ' + c.by : ''), '!'); return; }
+    state.checkins[id] = { at: Date.now(), by: lane, synced: false, source: source };
+    save(); render();
+    show('ok', p.name, p.university + ' · ' + p.position + ' · ' + id, '✓');
+    scheduleSync();
+  }
+  function onScan(text) {
+    var now = Date.now();
+    if (text === lastCode && now - lastAt < COOLDOWN_MS) return;   // same badge still in view
+    lastCode = text; lastAt = now;
+    var q = parse(text);
+    if (!q) { show('bad', 'Not a TORS 2026 code', 'Use the search box below, or ask for their confirmation email', '✕'); return; }
+    var p = byId[q.id];
+    if (!p || p.key !== q.key) { show('bad', 'Unknown registration ' + q.id, 'Not on the roster. Search by name below or check their email', '✕'); return; }
+    checkIn(q.id, 'scan');
+  }
+  function undo(id) { delete state.checkins[id]; save(); render(); show('warn', 'Undone', byId[id].name + ' is no longer checked in', '↶'); }
+
+  // demo "sync": in the real page this POSTs the pending check-ins to the Apps Script every few seconds
+  var syncTimer;
+  function scheduleSync() { clearTimeout(syncTimer); setSync(false); syncTimer = setTimeout(function () {
+    Object.keys(state.checkins).forEach(function (k) { state.checkins[k].synced = true; }); save(); render(); setSync(true); }, 1500); }
+  function setSync(ok) { $('syncDot').className = 'dot' + (ok ? '' : ' pending'); $('syncText').textContent = ok ? 'all synced' : 'syncing…'; }
+
+  // ---------------------------------------------------------------- render
+  function render() {
+    var ids = Object.keys(state.checkins);
+    $('done').textContent = ids.length; $('total').textContent = ROSTER.length;
+    ids.sort(function (a, b) { return state.checkins[b].at - state.checkins[a].at; });
+    $('recent').innerHTML = ids.length ? ids.slice(0, 8).map(function (id) { var p = byId[id], c = state.checkins[id];
+      return '<li><div class="n"><b>' + esc(p.name) + '</b><span>' + esc(p.university) + '</span></div><span class="time">' + fmt(c.at) + '</span><button class="btn ghost sm" data-undo="' + id + '">Undo</button></li>'; }).join('')
+      : '<li class="muted">None yet.</li>';
+    $('roster').innerHTML = ROSTER.map(function (p) { var c = state.checkins[p.id];
+      return '<li><div class="n"><b>' + esc(p.name) + '</b><span>' + p.id + ' · ' + esc(p.university) + '</span></div>' + (c ? '<span class="tag ok">' + fmt(c.at) + '</span>' : '<span class="tag">not yet</span>') + '</li>'; }).join('');
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function searchRender() {
+    var q = $('search').value.trim().toLowerCase(); var box = $('matches');
+    if (q.length < 2) { box.innerHTML = ''; return; }
+    var hits = ROSTER.filter(function (p) { return (p.name + ' ' + p.id + ' ' + p.university).toLowerCase().indexOf(q) > -1; }).slice(0, 6);
+    box.innerHTML = hits.length ? hits.map(function (p) { var c = state.checkins[p.id];
+      return '<li><div class="n"><b>' + esc(p.name) + '</b><span>' + p.id + ' · ' + esc(p.university) + '</span></div>' + (c ? '<span class="tag ok">in ' + fmt(c.at) + '</span>' : '<button class="btn sm" data-in="' + p.id + '">Check in</button>') + '</li>'; }).join('')
+      : '<li class="muted">No match. A walk-in can be added on the day with the button here (real version).</li>';
+  }
+
+  // ---------------------------------------------------------------- camera
+  function startCamera() {
+    scanner = new Html5Qrcode('reader', { formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE] });
+    var cfg = { fps: 15, qrbox: function (w, h) { var s = Math.min(w, h) * 0.75; return { width: s, height: s }; }, aspectRatio: 1, disableFlip: true };
+    Html5Qrcode.getCameras().then(function (list) {
+      cams = list || []; camIx = Math.max(0, cams.findIndex(function (c) { return /back|rear|environment/i.test(c.label); }));
+      return scanner.start(cams.length ? { deviceId: { exact: cams[camIx].id } } : { facingMode: 'environment' }, cfg, onScan, function () {});
+    }).catch(function (err) { show('bad', 'Camera unavailable', String(err && err.message || err) + ' · you can still use the search box', '✕'); });
+  }
+  $('camBtn').addEventListener('click', function () {
+    if (!scanner || cams.length < 2) return; camIx = (camIx + 1) % cams.length;
+    scanner.stop().then(function () { return scanner.start({ deviceId: { exact: cams[camIx].id } }, { fps: 15, aspectRatio: 1 }, onScan, function () {}); });
+  });
+
+  // ---------------------------------------------------------------- wiring
+  $('startBtn').addEventListener('click', function () {
+    if ($('pin').value.trim() !== DEMO_PIN) { $('pinMsg').textContent = 'Wrong PIN (demo PIN is 2026).'; return; }
+    lane = $('lane').value.trim() || 'Desk'; $('laneLabel').textContent = lane + ' · 21 December';
+    $('pinCard').hidden = true; $('scanArea').hidden = false; render(); startCamera();
+  });
+  $('pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('startBtn').click(); });
+  $('search').addEventListener('input', searchRender);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-in]'); if (b) { checkIn(b.getAttribute('data-in'), 'search'); $('search').value = ''; searchRender(); }
+    var u = e.target.closest('[data-undo]'); if (u) undo(u.getAttribute('data-undo'));
+  });
+  $('resetBtn').addEventListener('click', function () { state = { checkins: {} }; save(); render(); show('warn', 'Demo reset', 'All sample check-ins cleared', '↺'); });
+  render();
+})();
+</script>
+</body>
+</html>
