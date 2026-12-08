@@ -11,7 +11,6 @@
   if (!SITE_CONFIG.REGISTRATION_OPEN || closedByDate || previewClosed) {
     $("formWrap").hidden = true;
     $("closedBox").hidden = false;
-    var elig = document.querySelector(".notice.eligibility"); if (elig) elig.hidden = true;
     var intro = $("pageIntro"); if (intro) intro.textContent = "Thank you for your interest in the 6th Thai Orthodontic Resident Symposium 2026.";
     // headline figure: total registrations and number of universities with at least one registrant
     function showCount(d) {
